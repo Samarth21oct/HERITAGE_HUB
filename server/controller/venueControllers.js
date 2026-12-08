@@ -59,7 +59,7 @@ module.exports.addVenue = async (req, res) => {
             phNo: req.body.phNo,
             email: req.body.email,
             imgLink: imgLink
-             // Use the correct field from S3
+          
         };
 
         const result = await venueService.addVenue(venue);
@@ -102,7 +102,6 @@ module.exports.getVenue = async (req,res)=>{
         const venue=  await venueService.getVenuebyId(venueId)
         if(!venue){
             throw new Error("Doesnot exist");
-            
         }
         
         res.status(201).json({venue})
